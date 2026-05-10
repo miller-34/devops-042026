@@ -10,15 +10,19 @@ end
   config.vm.define "controle" do |controle|
     controle.vm.box = "shekeriev/debian-12"
     controle.vm.network "private_network", ip: "192.168.56.100"
-    controle.vm.network "forwarded_port", guest: 8080, host: 8080
+    controle.vm.network "forwarded_port", guest: 8081, host: 8081
     controle.vm.hostname = "controle"
     controle.vm.provision "ansible_local" do |al|
       al.playbook = "installdocker.yml" 
       al.install_mode = "apt"
     end
+    controle.vm.provision "ansible_local" do |al|
+      al.playbook = "installjenkins.yml"
+      al.install_mode = "apt"
+    end 
     controle.vm.provider "virtualbox" do |vb|
       vb.name = "controle"
-      vb.memory = "2048"
+      vb.memory = "6000"
       vb.cpus = 2
     end
   end
